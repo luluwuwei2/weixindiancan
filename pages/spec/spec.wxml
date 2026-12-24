@@ -1,0 +1,56 @@
+<!-- 规格选择页 -->
+<view class="spec-page">
+
+  <!-- 顶部返回栏 -->
+  <view class="spec-nav">
+    <view class="spec-back" bindtap="onClose">←</view>
+    <view class="spec-nav-title">选择规格</view>
+    <view class="spec-nav-right"></view>
+  </view>
+
+  <!-- 头部菜品信息 -->
+  <view class="spec-header">
+    <image class="spec-food-image" src="{{food.image}}" mode="aspectFill"></image>
+    <view class="spec-food-info">
+      <view class="spec-food-name">{{food.name}}</view>
+      <view class="spec-food-desc">{{food.description}}</view>
+      <view class="spec-food-price">¥{{food.price}}</view>
+    </view>
+  </view>
+
+  <!-- 规格选项 -->
+  <scroll-view class="spec-body" scroll-y>
+    <view class="spec-group" wx:for="{{specs}}" wx:for-item="group" wx:for-index="groupIndex" wx:key="id">
+      <view class="spec-group-title">{{group.title}}</view>
+      <view class="spec-items">
+        <view
+          class="spec-item {{spec.selected ? 'selected' : ''}}"
+          wx:for="{{group.options}}"
+          wx:for-item="spec"
+          wx:for-index="specIndex"
+          wx:key="name"
+          data-group="{{groupIndex}}"
+          data-spec="{{specIndex}}"
+          bindtap="onSelectSpec"
+        >
+          <text class="spec-item-name">{{spec.name}}</text>
+          <text class="spec-item-price" wx:if="{{spec.addPrice > 0}}">+¥{{spec.addPrice}}</text>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 底部 -->
+  <view class="spec-footer">
+    <view class="spec-quantity">
+      <text class="spec-quantity-label">数量</text>
+      <view class="spec-quantity-control">
+        <view class="spec-qty-btn {{quantity <= 1 ? 'disabled' : ''}}" bindtap="onDecrease">-</view>
+        <text class="spec-qty-num">{{quantity}}</text>
+        <view class="spec-qty-btn" bindtap="onIncrease">+</view>
+      </view>
+    </view>
+    <view class="spec-confirm" bindtap="onConfirm">加入购物车 ¥{{totalPrice}}</view>
+  </view>
+
+</view>

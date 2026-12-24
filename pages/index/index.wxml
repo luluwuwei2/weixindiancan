@@ -1,0 +1,189 @@
+<!-- 页面容器 -->
+<view class="page-container">
+  
+  <!-- 顶部背景图 -->
+  <view class="header-banner">
+    <image class="banner-image" src="/pages/images/3.jpg" mode="widthFix"></image>
+  </view>
+  
+  <!-- 商家信息 -->
+  <view class="store-info">
+  <!-- 商家信息头部 -->
+  <view class="store-header">
+    <!-- 商家头像 -->
+    <image class="store-avatar" src="/pages/images/touxiang.jpg" mode="aspectFill"></image>
+    
+    <!-- 商家名称区域 -->
+    <view class="store-name-container">
+      <!-- 商家名称 -->
+      <view class="store-name">私房菜</view>
+      
+      <!-- 简介标签容器 -->
+      <view class="store-intro">
+        <text class="store-tag">⭐ 4.8分</text>
+        <text class="store-tag">🔥 月售2000+</text>
+        <text class="store-tag">⏰ 30分钟送达</text>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 商家描述 -->
+  <view class="store-desc">
+    专注川湘菜20年，坚持使用新鲜食材，为您带来最地道的麻辣鲜香体验。
+  </view>
+</view>
+  
+  <!-- 搜索框 -->
+  <view class="search-container">
+    <view class="search-box">
+      <text class="search-icon">🔍</text>
+      <input 
+        class="search-input" 
+        placeholder="搜索菜品" 
+        placeholder-class="placeholder"
+        bindinput="onSearchInput"
+      />
+    </view>
+  </view>
+  
+  <!-- 主内容区 -->
+  <view class="main-content">
+    <!-- 左侧导航栏 -->
+    <scroll-view class="nav-scroll" scroll-y scroll-with-animation>
+      <view 
+        class="nav-item {{currentCategory === index ? 'active' : ''}}" 
+        wx:for="{{categories}}" 
+        wx:key="id"
+        data-index="{{index}}"
+        bindtap="onCategoryChange"
+      >
+        {{item.name}}
+      </view>
+    </scroll-view>
+    
+    <!-- 右侧菜品列表 -->
+    <scroll-view class="food-scroll" scroll-y scroll-into-view="{{toView}}">
+      <!-- 每个分类区域 -->
+      <view 
+        class="category-section" 
+        wx:for="{{categories}}" 
+        wx:key="id"
+        id="category-{{index}}"
+      >
+        <view class="category-title">{{item.name}}</view>
+        
+        <!-- 菜品列表 -->
+        <view 
+          class="food-item" 
+          wx:for="{{item.foods}}" 
+          wx:key="id"
+        >
+          <image class="food-image" src="{{item.image}}" mode="aspectFill"></image>
+          <view class="food-info">
+            <view class="food-name">{{item.name}}</view>
+            <view class="food-desc">{{item.description}}</view>
+            <view class="food-sales">月售{{item.sales}}份</view>
+            <view class="food-price-section">
+              <view class="food-price">
+                <text class="price-symbol">¥</text>
+                <text class="price-number">{{item.price}}</text>
+              </view>
+              <view class="food-actions">
+                <!-- 未加入购物车：显示选规格 -->
+                <view 
+                  class="spec-btn" 
+                  wx:if="{{item.quantity === 0}}"
+                  bindtap="onShowSpecs"
+                  data-food="{{item}}"
+                >
+                  选规格
+                </view>
+                <view class="quantity-control" wx:else>
+                  <view 
+                    class="quantity-btn minus" 
+                    bindtap="onDecrease"
+                    data-food="{{item}}"
+                  >
+                    -
+                  </view>
+                  <view class="quantity">{{item.quantity}}</view>
+                  <view 
+                    class="quantity-btn plus" 
+                    bindtap="onIncrease"
+                    data-food="{{item}}"
+                  >
+                    +
+                  </view>
+                </view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+  
+  <!-- 底部购物车 -->
+  <view class="cart-footer" wx:if="{{totalQuantity > 0}}">
+    <view class="cart-info">
+      <view class="cart-icon" bindtap="onToggleCart">
+        <image src="/images/cart.png"></image>
+        <view class="cart-badge" wx:if="{{totalQuantity > 0}}">{{totalQuantity}}</view>
+      </view>
+      <view class="cart-price">
+        <text class="total-price">¥{{totalPrice}}</text>
+        <text class="delivery-fee">另需配送费¥{{deliveryFee}}</text>
+      </view>
+    </view>
+
+<!-- 可下单状态 -->
+<button 
+    wx:if="{{totalPrice >= minOrderAmount}}"
+    class="checkout-btn" 
+    bindtap="onCheckout"
+  >
+    去下单
+  </button>
+  
+  <!-- 不可下单状态 -->
+  <button 
+    wx:else
+    class="checkout-btn disabled"
+    bindtap="showAmountTip"
+  >
+    还差¥{{minOrderAmount - totalPrice}}
+  </button>
+  </view>
+
+  <!-- 购物车展开遮罩 -->
+  <view class="cart-mask" wx:if="{{showCartPanel}}" bindtap="onCloseCart"></view>
+
+  <!-- 购物车展开面板 -->
+  <view class="cart-panel" wx:if="{{showCartPanel}}">
+    <view class="cart-panel-header">
+      <text>已选商品</text>
+      <view class="cart-clear" bindtap="onClearCart">清空</view>
+    </view>
+    <scroll-view class="cart-panel-body" scroll-y>
+      <view class="cart-panel-item" wx:for="{{cartItems}}" wx:key="cartId">
+        <view class="cart-panel-item-info">
+          <view class="cart-panel-item-name">{{item.name}}</view>
+          <view class="cart-panel-item-spec" wx:if="{{item.selectedSpecs.length > 0}}">
+            <text wx:for="{{item.selectedSpecs}}" wx:for-item="spec" wx:key="name">{{spec.name}} </text>
+          </view>
+          <view class="cart-panel-item-price">¥{{item.totalPrice}}</view>
+        </view>
+        <view class="cart-panel-item-control">
+          <view class="cart-panel-btn" bindtap="onCartDecrease" data-id="{{item.cartId}}">-</view>
+          <text class="cart-panel-num">{{item.quantity}}</text>
+          <view class="cart-panel-btn plus" bindtap="onCartIncrease" data-id="{{item.cartId}}">+</view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+</view>
+
+
+
+
+
