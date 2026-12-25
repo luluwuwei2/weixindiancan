@@ -3,7 +3,7 @@
   
   <!-- 顶部背景图 -->
   <view class="header-banner">
-    <image class="banner-image" src="/pages/images/3.jpg" mode="widthFix"></image>
+    <image class="banner-image" src="https://luluwuwei.oss-cn-shenzhen.aliyuncs.com/images/3.jpg" mode="widthFix"></image>
   </view>
   
   <!-- 商家信息 -->
@@ -11,7 +11,7 @@
   <!-- 商家信息头部 -->
   <view class="store-header">
     <!-- 商家头像 -->
-    <image class="store-avatar" src="/pages/images/touxiang.jpg" mode="aspectFill"></image>
+    <image class="store-avatar" src="https://luluwuwei.oss-cn-shenzhen.aliyuncs.com/images/touxiang.jpg" mode="aspectFill"></image>
     
     <!-- 商家名称区域 -->
     <view class="store-name-container">

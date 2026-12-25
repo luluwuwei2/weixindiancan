@@ -59,12 +59,19 @@ const FOOD_SPECS = {
     { name: '8个', addPrice: 0 },
     { name: '12个', addPrice: 6 }
   ]}],
-  503: [{ title: '加料', type: 'single', options: [
-    { name: '原味', addPrice: 0 },
-    { name: '加蛋', addPrice: 2 },
-    { name: '加火腿', addPrice: 3 },
-    { name: '加虾仁', addPrice: 5 }
-  ]}],
+  503: [
+    { title: '口味', type: 'single', options: [
+      { name: '正常', addPrice: 0 },
+      { name: '少油', addPrice: 0 },
+      { name: '加辣', addPrice: 0 }
+    ]},
+    { title: '加料', type: 'multiple', options: [
+      { name: '加蛋', addPrice: 2 },
+      { name: '加火腿', addPrice: 3 },
+      { name: '加虾仁', addPrice: 5 },
+      { name: '加腊肠', addPrice: 4 }
+    ]}
+  ],
   504: [SPICE_GROUP, { title: '口味', type: 'single', options: [
     { name: '正常', addPrice: 0 },
     { name: '加醋', addPrice: 0 },
@@ -145,6 +152,161 @@ const FOOD_SPECS = {
   904: [{ title: '口味', type: 'single', options: [
     { name: '正常', addPrice: 0 },
     { name: '加辣', addPrice: 0 }
+  ]}],
+  505: [{ title: '甜度', type: 'single', options: [
+    { name: '无糖', addPrice: 0 },
+    { name: '微甜', addPrice: 0 },
+    { name: '正常', addPrice: 0 }
+  ]}],
+  506: [{ title: '甜度', type: 'single', options: [
+    { name: '无糖', addPrice: 0 },
+    { name: '微甜', addPrice: 0 },
+    { name: '正常', addPrice: 0 }
+  ]}],
+  608: [{ title: '口味', type: 'single', options: [
+    { name: '清淡', addPrice: 0 },
+    { name: '正常', addPrice: 0 }
+  ]}],
+  609: [{ title: '口味', type: 'single', options: [
+    { name: '清淡', addPrice: 0 },
+    { name: '正常', addPrice: 0 },
+    { name: '少盐', addPrice: 0 }
+  ]}],
+  610: [{ title: '口味', type: 'single', options: [
+    { name: '清淡', addPrice: 0 },
+    { name: '正常', addPrice: 0 }
+  ]}],
+  706: [{ title: '口味', type: 'single', options: [
+    { name: '清淡', addPrice: 0 },
+    { name: '正常', addPrice: 0 }
+  ]}],
+  805: [{ title: '加料', type: 'single', options: [
+    { name: '原味', addPrice: 0 },
+    { name: '加虾仁', addPrice: 3 },
+    { name: '加肉末', addPrice: 2 }
+  ]}],
+  806: [{ title: '口味', type: 'single', options: [
+    { name: '正常', addPrice: 0 },
+    { name: '少盐', addPrice: 0 }
+  ]}],
+  905: [{ title: '口味', type: 'single', options: [
+    { name: '正常', addPrice: 0 },
+    { name: '偏甜', addPrice: 0 }
+  ]}],
+  906: [{ title: '口味', type: 'single', options: [
+    { name: '清淡', addPrice: 0 },
+    { name: '正常', addPrice: 0 }
+  ]}],
+  507: [{ title: '口味', type: 'single', options: [
+    { name: '正常', addPrice: 0 },
+    { name: '加卤蛋', addPrice: 2 },
+    { name: '加青菜', addPrice: 1 }
+  ]}],
+  509: [{ title: '口味', type: 'single', options: [
+    { name: '正常', addPrice: 0 },
+    { name: '微辣', addPrice: 0 },
+    { name: '加辣', addPrice: 0 }
+  ]}],
+  510: [
+    { title: '口味', type: 'single', options: [
+      { name: '正常', addPrice: 0 },
+      { name: '微辣', addPrice: 0 },
+      { name: '加辣', addPrice: 0 }
+    ]},
+    { title: '加料', type: 'multiple', options: [
+      { name: '加牛肉', addPrice: 6 },
+      { name: '加虾仁', addPrice: 8 },
+      { name: '加青菜', addPrice: 2 },
+      { name: '加蛋', addPrice: 2 }
+    ]}
+  ],
+  511: [
+    { title: '口味', type: 'single', options: [
+      { name: '正常', addPrice: 0 },
+      { name: '少油', addPrice: 0 },
+      { name: '加辣', addPrice: 0 }
+    ]},
+    { title: '加料', type: 'multiple', options: [
+      { name: '加虾仁', addPrice: 6 },
+      { name: '加火腿', addPrice: 3 },
+      { name: '加叉烧', addPrice: 5 },
+      { name: '加蛋', addPrice: 2 },
+      { name: '加青菜', addPrice: 2 }
+    ]}
+  ],
+  512: [
+    { title: '口味', type: 'single', options: [
+      { name: '正常', addPrice: 0 },
+      { name: '少油', addPrice: 0 },
+      { name: '加辣', addPrice: 0 }
+    ]},
+    { title: '加料', type: 'multiple', options: [
+      { name: '加牛肉', addPrice: 6 },
+      { name: '加蛋', addPrice: 2 },
+      { name: '加虾仁', addPrice: 6 },
+      { name: '加青菜', addPrice: 2 }
+    ]}
+  ],
+  513: [{ title: '甜度', type: 'single', options: [
+    { name: '正常', addPrice: 0 },
+    { name: '少甜', addPrice: 0 }
+  ]}],
+  514: [{ title: '口味', type: 'single', options: [
+    { name: '正常', addPrice: 0 },
+    { name: '加醋', addPrice: 0 }
+  ]}],
+  515: [{ title: '口味', type: 'single', options: [
+    { name: '正常', addPrice: 0 },
+    { name: '加紫菜', addPrice: 0 }
+  ]}],
+  516: [{ title: '口味', type: 'single', options: [
+    { name: '正常', addPrice: 0 }
+  ]}],
+  517: [{ title: '口味', type: 'single', options: [
+    { name: '正常', addPrice: 0 },
+    { name: '加辣', addPrice: 0 }
+  ]}],
+  611: [{ title: '口味', type: 'single', options: [
+    { name: '正常', addPrice: 0 },
+    { name: '偏甜', addPrice: 0 }
+  ]}],
+  612: [{ title: '口味', type: 'single', options: [
+    { name: '正常', addPrice: 0 },
+    { name: '偏甜', addPrice: 0 }
+  ]}],
+  613: [{ title: '口味', type: 'single', options: [
+    { name: '正常', addPrice: 0 },
+    { name: '偏甜', addPrice: 0 }
+  ]}],
+  614: [{ title: '蒜量', type: 'single', options: [
+    { name: '少蒜', addPrice: 0 },
+    { name: '正常', addPrice: 0 },
+    { name: '多蒜', addPrice: 0 }
+  ]}],
+  615: [{ title: '口味', type: 'single', options: [
+    { name: '正常', addPrice: 0 },
+    { name: '少盐', addPrice: 0 }
+  ]}],
+  616: [{ title: '口味', type: 'single', options: [
+    { name: '正常', addPrice: 0 },
+    { name: '少盐', addPrice: 0 }
+  ]}],
+  617: [{ title: '熟度', type: 'single', options: [
+    { name: '全熟', addPrice: 0 },
+    { name: '半熟', addPrice: 0 },
+    { name: '流心', addPrice: 0 }
+  ]}],
+  618: [{ title: '熟度', type: 'single', options: [
+    { name: '全熟', addPrice: 0 },
+    { name: '溏心', addPrice: 0 }
+  ]}],
+  707: [{ title: '口味', type: 'single', options: [
+    { name: '正常', addPrice: 0 },
+    { name: '少油', addPrice: 0 }
+  ]}],
+  708: [{ title: '口味', type: 'single', options: [
+    { name: '正常', addPrice: 0 },
+    { name: '微甜', addPrice: 0 }
   ]}]
 };
 
@@ -195,47 +357,19 @@ Page({
             id: 101,
             name: "麻辣香锅",
             description: "十种食材自由搭配，麻辣鲜香",
-            price: 38.8,
+            price: 9,
             sales: 256,
-            image: "/pages/images/001.jpg",
+            image: "https://luluwuwei.oss-cn-shenzhen.aliyuncs.com/images/001.jpg",
             recommend: true,
-            quantity: 0
-          },
-          {
-            id: 102,
-            name: "水煮鱼",
-            description: "选用新鲜草鱼，麻辣鲜嫩",
-            price: 58,
-            sales: 189,
-            image: "/pages/images/002fish.jpeg",
-            recommend: true,
-            quantity: 0
-          },
-          {
-            id: 103,
-            name: "毛血旺",
-            description: "鸭血嫩滑，毛肚脆爽，麻辣过瘾",
-            price: 48,
-            sales: 245,
-            image: "/pages/images/008maoxuewang.jpg",
-            quantity: 0
-          },
-          {
-            id: 104,
-            name: "酸菜鱼",
-            description: "酸辣开胃，鱼肉嫩滑",
-            price: 56,
-            sales: 203,
-            image: "/pages/images/009suancaiyu.jpg",
             quantity: 0
           },
           {
             id: 201,
             name: "宫保鸡丁",
             description: "经典川菜，酸甜麻辣",
-            price: 32,
+            price: 8,
             sales: 312,
-            image: "/pages/images/003gongbaojidin.jpeg",
+            image: "https://luluwuwei.oss-cn-shenzhen.aliyuncs.com/images/003gongbaojidin.jpeg",
             recommend: true,
             quantity: 0
           },
@@ -243,9 +377,9 @@ Page({
             id: 202,
             name: "麻婆豆腐",
             description: "豆腐嫩滑，麻辣过瘾",
-            price: 26,
+            price: 8,
             sales: 428,
-            image: "/pages/images/004mapodoufu.jpg",
+            image: "https://luluwuwei.oss-cn-shenzhen.aliyuncs.com/images/004mapodoufu.jpg",
             recommend: true,
             quantity: 0
           },
@@ -253,27 +387,27 @@ Page({
             id: 203,
             name: "回锅肉",
             description: "肥而不腻，蒜苗浓香",
-            price: 36,
+            price: 10,
             sales: 287,
-            image: "/pages/images/010huiguorou.jpeg",
+            image: "https://luluwuwei.oss-cn-shenzhen.aliyuncs.com/images/010huiguorou.jpeg",
             quantity: 0
           },
           {
             id: 204,
             name: "鱼香肉丝",
             description: "咸甜酸辣，鱼香浓郁",
-            price: 30,
+            price: 9,
             sales: 265,
-            image: "/pages/images/011yuxiangrousi.jpeg",
+            image: "https://luluwuwei.oss-cn-shenzhen.aliyuncs.com/images/011yuxiangrousi.jpeg",
             quantity: 0
           },
           {
             id: 205,
             name: "水煮牛肉",
             description: "牛肉嫩滑，麻辣鲜香",
-            price: 46,
+            price: 8,
             sales: 198,
-            image: "/pages/images/012shuizhuniurou.jpg",
+            image: "https://luluwuwei.oss-cn-shenzhen.aliyuncs.com/images/012shuizhuniurou.jpg",
             quantity: 0
           }
         ]
@@ -287,29 +421,11 @@ Page({
             id: 302,
             name: "农家小炒肉",
             description: "螺丝椒配五花，香辣下饭",
-            price: 34,
+            price: 9,
             sales: 312,
-            image: "/pages/images/013nongjiaxiaochaorou.jpg",
+            image: "https://luluwuwei.oss-cn-shenzhen.aliyuncs.com/images/013nongjiaxiaochaorou.jpg",
             quantity: 0
           },
-          {
-            id: 303,
-            name: "干锅肥肠",
-            description: "肥肠弹糯，香辣过瘾",
-            price: 42,
-            sales: 156,
-            image: "/pages/images/014ganguofeichang.jpg",
-            quantity: 0
-          },
-          {
-            id: 304,
-            name: "湘西外婆菜",
-            description: "酸辣脆爽，拌饭一绝",
-            price: 24,
-            sales: 189,
-            image: "/pages/images/015xiangxiwaipocai.jpg",
-            quantity: 0
-          }
         ]
       },
       {
@@ -320,9 +436,9 @@ Page({
             id: 401,
             name: "拍黄瓜",
             description: "清爽开胃，蒜香浓郁",
-            price: 12,
+            price: 5,
             sales: 523,
-            image: "/pages/images/006paihuanggua.jpg",
+            image: "https://luluwuwei.oss-cn-shenzhen.aliyuncs.com/images/006paihuanggua.jpg",
             recommend: true,
             quantity: 0
           },
@@ -330,28 +446,10 @@ Page({
             id: 402,
             name: "口水鸡",
             description: "红油麻辣，鸡肉鲜嫩",
-            price: 28,
+            price: 9,
             sales: 234,
-            image: "/pages/images/016koushuiji.jpg",
+            image: "https://luluwuwei.oss-cn-shenzhen.aliyuncs.com/images/016koushuiji.jpg",
             recommend: true,
-            quantity: 0
-          },
-          {
-            id: 403,
-            name: "夫妻肺片",
-            description: "麻辣鲜香，脆嫩爽口",
-            price: 30,
-            sales: 201,
-            image: "/pages/images/017fuqifeipian.jpg",
-            quantity: 0
-          },
-          {
-            id: 404,
-            name: "蒜泥白肉",
-            description: "蒜香浓郁，肥瘦相间",
-            price: 32,
-            sales: 178,
-            image: "/pages/images/018suannibairou.jpg",
             quantity: 0
           }
         ]
@@ -364,9 +462,9 @@ Page({
             id: 601,
             name: "西红柿炒鸡蛋",
             description: "酸甜可口，家的味道",
-            price: 16,
+            price: 7,
             sales: 456,
-            image: "/pages/images/021xihongshichaojidan.jpeg",
+            image: "https://luluwuwei.oss-cn-shenzhen.aliyuncs.com/images/021xihongshichaojidan.jpeg",
             recommend: true,
             quantity: 0
           },
@@ -374,9 +472,9 @@ Page({
             id: 602,
             name: "青椒肉丝",
             description: "肉丝嫩滑，青椒脆爽",
-            price: 22,
+            price: 9,
             sales: 398,
-            image: "/pages/images/022qingjiaorousi.jpeg",
+            image: "https://luluwuwei.oss-cn-shenzhen.aliyuncs.com/images/022qingjiaorousi.jpeg",
             recommend: true,
             quantity: 0
           },
@@ -384,45 +482,117 @@ Page({
             id: 603,
             name: "糖醋里脊",
             description: "外酥里嫩，酸甜开胃",
-            price: 36,
+            price: 12,
             sales: 289,
-            image: "/pages/images/023tangculiji.jpg",
+            image: "https://luluwuwei.oss-cn-shenzhen.aliyuncs.com/images/023tangculiji.jpg",
             quantity: 0
           },
           {
             id: 604,
             name: "红烧茄子",
             description: "软糯入味，酱香浓郁",
-            price: 24,
+            price: 8,
             sales: 312,
-            image: "/pages/images/024hongshaoqiezi.jpeg",
+            image: "https://luluwuwei.oss-cn-shenzhen.aliyuncs.com/images/024hongshaoqiezi.jpeg",
             quantity: 0
           },
           {
             id: 605,
             name: "胡萝卜肉丝",
             description: "胡萝卜爽脆，肉丝嫩滑，家常下饭",
-            price: 18,
+            price: 7,
             sales: 286,
-            image: "/pages/images/025huluoborousi.jpg",
+            image: "https://luluwuwei.oss-cn-shenzhen.aliyuncs.com/images/025huluoborousi.jpg",
             quantity: 0
           },
           {
             id: 606,
             name: "胡萝卜肉片",
             description: "肉片嫩滑，胡萝卜清甜，营养丰富",
-            price: 20,
+            price: 8,
             sales: 198,
-            image: "/pages/images/026huluobochaoroupian.jpg",
+            image: "https://luluwuwei.oss-cn-shenzhen.aliyuncs.com/images/026huluobochaoroupian.jpg",
             quantity: 0
           },
           {
             id: 607,
             name: "干煸花菜",
             description: "五花肉干香微辣，越嚼越香",
-            price: 38,
+            price: 12,
             sales: 234,
-            image: "/pages/images/027ganbianhuacai.jpg",
+            image: "https://luluwuwei.oss-cn-shenzhen.aliyuncs.com/images/027ganbianhuacai.jpg",
+            quantity: 0
+          },
+          {
+            id: 611,
+            name: "菠萝咕咾肉",
+            description: "菠萝酸甜，肉块外酥里嫩",
+            price: 12,
+            sales: 268,
+            image: "https://luluwuwei.oss-cn-shenzhen.aliyuncs.com/images/040boluogulaorou.jpg",
+            quantity: 0
+          },
+          {
+            id: 612,
+            name: "锅包肉",
+            description: "外酥里嫩，酸甜可口",
+            price: 12,
+            sales: 245,
+            image: "https://luluwuwei.oss-cn-shenzhen.aliyuncs.com/images/041guobaorou.jpg",
+            quantity: 0
+          },
+          {
+            id: 613,
+            name: "可乐鸡翅",
+            description: "可乐入味的鸡翅，甜香软嫩",
+            price: 12,
+            sales: 289,
+            image: "https://luluwuwei.oss-cn-shenzhen.aliyuncs.com/images/042kelejichi.jpg",
+            quantity: 0
+          },
+          {
+            id: 614,
+            name: "蒜香鸡翅",
+            description: "蒜香浓郁，外焦里嫩",
+            price: 12,
+            sales: 276,
+            image: "https://luluwuwei.oss-cn-shenzhen.aliyuncs.com/images/043suanxaingjichi.jpg",
+            quantity: 0
+          },
+          {
+            id: 615,
+            name: "炒鸡蛋",
+            description: "金黄嫩滑，简单家常",
+            price: 7,
+            sales: 356,
+            image: "https://luluwuwei.oss-cn-shenzhen.aliyuncs.com/images/044chaojidan.jpeg",
+            quantity: 0
+          },
+          {
+            id: 616,
+            name: "榨菜炒鸡蛋",
+            description: "榨菜咸香，鸡蛋嫩滑",
+            price: 3,
+            sales: 289,
+            image: "https://luluwuwei.oss-cn-shenzhen.aliyuncs.com/images/045zhacaichaojidan.jpg",
+            quantity: 0
+          },
+          {
+            id: 617,
+            name: "煎蛋",
+            description: "单面煎，金黄流心",
+            price: 1,
+            sales: 412,
+            image: "https://luluwuwei.oss-cn-shenzhen.aliyuncs.com/images/046jiandan.jpg",
+            quantity: 0
+          },
+          {
+            id: 618,
+            name: "煮鸡蛋",
+            description: "原味水煮蛋，营养早餐",
+            price: 1,
+            sales: 389,
+            image: "https://luluwuwei.oss-cn-shenzhen.aliyuncs.com/images/047zhujidan.jpg",
             quantity: 0
           }
         ]
@@ -435,36 +605,63 @@ Page({
             id: 702,
             name: "醋溜白菜",
             description: "酸香脆嫩，开胃下饭",
-            price: 12,
+            price: 6,
             sales: 345,
-            image: "/pages/images/028culiubaicai.jpeg",
+            image: "https://luluwuwei.oss-cn-shenzhen.aliyuncs.com/images/028culiubaicai.jpeg",
             quantity: 0
           },
           {
             id: 703,
             name: "干煸四季豆",
             description: "干香麻辣，越嚼越香",
-            price: 20,
+            price: 7,
             sales: 289,
-            image: "/pages/images/029ganbiansijidou.jpeg",
+            image: "https://luluwuwei.oss-cn-shenzhen.aliyuncs.com/images/029ganbiansijidou.jpeg",
             quantity: 0
           },
           {
             id: 704,
             name: "地三鲜",
             description: "茄子土豆青椒，酱香浓郁",
-            price: 22,
+            price: 6,
             sales: 321,
-            image: "/pages/images/030disanxian.jpg",
+            image: "https://luluwuwei.oss-cn-shenzhen.aliyuncs.com/images/030disanxian.jpg",
             quantity: 0
           },
           {
             id: 705,
             name: "炒玉米",
             description: "玉米清甜，青豆火腿点缀，清爽解腻",
-            price: 16,
+            price: 6,
             sales: 312,
-            image: "/pages/images/031chaoyumi.jpg",
+            image: "https://luluwuwei.oss-cn-shenzhen.aliyuncs.com/images/031chaoyumi.jpg",
+            quantity: 0
+          },
+          {
+            id: 706,
+            name: "香菇青菜",
+            description: "香菇鲜香，青菜爽脆，清淡营养",
+            price: 4,
+            sales: 289,
+            image: "https://luluwuwei.oss-cn-shenzhen.aliyuncs.com/images/048xiangguqingcai.png",
+            quantity: 0
+          },
+          {
+            id: 707,
+            name: "炒生菜",
+            description: "清脆爽口，蒜香十足",
+            price: 4,
+            sales: 298,
+            image: "https://luluwuwei.oss-cn-shenzhen.aliyuncs.com/images/049chaoshengcai.jpeg",
+            quantity: 0
+          },
+          {
+            id: 708,
+            name: "炒南瓜",
+            description: "南瓜软糯香甜，清淡养生",
+            price: 3,
+            sales: 267,
+            image: "https://luluwuwei.oss-cn-shenzhen.aliyuncs.com/images/050chaonangua.jpg",
             quantity: 0
           }
         ]
@@ -477,9 +674,9 @@ Page({
             id: 901,
             name: "红烧肉",
             description: "肥而不腻，入口即化",
-            price: 38,
+            price: 10,
             sales: 356,
-            image: "/pages/images/036hongshaorou.jpeg",
+            image: "https://luluwuwei.oss-cn-shenzhen.aliyuncs.com/images/036hongshaorou.jpeg",
             recommend: true,
             quantity: 0
           },
@@ -487,29 +684,38 @@ Page({
             id: 902,
             name: "土豆炖牛腩",
             description: "牛腩软烂，土豆绵密",
-            price: 42,
+            price: 9,
             sales: 289,
-            image: "/pages/images/037tudoudunniunan.jpeg",
+            image: "https://luluwuwei.oss-cn-shenzhen.aliyuncs.com/images/037tudoudunniunan.jpeg",
             quantity: 0
           },
           {
             id: 903,
             name: "萝卜炖排骨",
             description: "汤鲜味浓，滋补暖胃",
-            price: 32,
+            price: 7,
             sales: 201,
-            image: "/pages/images/038luobodunpaigu.jpg",
+            image: "https://luluwuwei.oss-cn-shenzhen.aliyuncs.com/images/038luobodunpaigu.jpg",
             quantity: 0
           },
           {
             id: 904,
             name: "小鸡炖蘑菇",
             description: "鸡肉鲜嫩，蘑菇浓香",
-            price: 36,
+            price: 8,
             sales: 234,
-            image: "/pages/images/039xiaojidunmogu.jpg",
+            image: "https://luluwuwei.oss-cn-shenzhen.aliyuncs.com/images/039xiaojidunmogu.jpg",
             quantity: 0
-          }
+          },
+          {
+            id: 905,
+            name: "番茄牛腩",
+            description: "牛腩软烂，番茄酸甜开胃",
+            price: 12,
+            sales: 246,
+            image: "https://luluwuwei.oss-cn-shenzhen.aliyuncs.com/images/051fanqieniunan.jpg",
+            quantity: 0
+          },
         ]
       },
       {
@@ -520,36 +726,45 @@ Page({
             id: 801,
             name: "西红柿蛋汤",
             description: "酸甜清爽，解腻神器",
-            price: 10,
+            price: 5,
             sales: 412,
-            image: "/pages/images/032xihongshijidantang.jpeg",
+            image: "https://luluwuwei.oss-cn-shenzhen.aliyuncs.com/images/032xihongshijidantang.jpeg",
             quantity: 0
           },
           {
             id: 802,
             name: "冬瓜排骨汤",
             description: "清淡鲜美，滋补暖胃",
-            price: 28,
+            price: 6,
             sales: 234,
-            image: "/pages/images/033dongguapaigutang.jpg",
+            image: "https://luluwuwei.oss-cn-shenzhen.aliyuncs.com/images/033dongguapaigutang.jpg",
             quantity: 0
           },
           {
             id: 803,
             name: "紫菜蛋花汤",
             description: "鲜香嫩滑，简单暖心",
-            price: 8,
+            price: 5,
             sales: 389,
-            image: "/pages/images/034zicaidanhuatang.jpg",
+            image: "https://luluwuwei.oss-cn-shenzhen.aliyuncs.com/images/034zicaidanhuatang.jpg",
             quantity: 0
           },
           {
-            id: 804,
-            name: "酸辣汤",
-            description: "酸辣开胃，暖身过瘾",
-            price: 12,
-            sales: 278,
-            image: "/pages/images/035suanlatang.jpg",
+            id: 805,
+            name: "蒸蛋羹",
+            description: "嫩滑如布丁，入口即化，宝宝最爱",
+            price: 4,
+            sales: 356,
+            image: "https://luluwuwei.oss-cn-shenzhen.aliyuncs.com/images/052zhengdangeng.jpeg",
+            quantity: 0
+          },
+          {
+            id: 806,
+            name: "肉末蒸蛋",
+            description: "肉末鲜香，蒸蛋嫩滑",
+            price: 5,
+            sales: 289,
+            image: "https://luluwuwei.oss-cn-shenzhen.aliyuncs.com/images/053roumozhengdan.jpeg",
             quantity: 0
           }
         ]
@@ -559,31 +774,120 @@ Page({
         name: "主食小吃",
         foods: [
           {
-            id: 501,
-            name: "担担面",
-            description: "四川传统小吃",
-            price: 18,
-            sales: 156,
-            image: "/pages/images/007dandanmian.jpg",
-            recommend: true,
-            quantity: 0
-          },
-          {
-            id: 502,
-            name: "红油抄手",
-            description: "皮薄馅大，红油香辣",
-            price: 16,
-            sales: 289,
-            image: "/pages/images/019hongyouchaoshou.jpg",
-            quantity: 0
-          },
-          {
             id: 503,
             name: "蛋炒饭",
             description: "粒粒分明，香气十足",
-            price: 15,
+            price: 8,
             sales: 345,
-            image: "/pages/images/020danchaofan.jpeg",
+            image: "https://luluwuwei.oss-cn-shenzhen.aliyuncs.com/images/020danchaofan.jpeg",
+            quantity: 0
+          },
+          {
+            id: 505,
+            name: "南瓜粥",
+            description: "南瓜香甜，软糯易消化",
+            price: 4,
+            sales: 312,
+            image: "https://luluwuwei.oss-cn-shenzhen.aliyuncs.com/images/054nanguazhou.jpg",
+            quantity: 0
+          },
+          {
+            id: 507,
+            name: "卤肉饭",
+            description: "卤肉软糯，酱汁拌饭一绝",
+            price: 6,
+            sales: 312,
+            image: "https://luluwuwei.oss-cn-shenzhen.aliyuncs.com/images/055luroufan.jpg",
+            quantity: 0
+          },
+          {
+            id: 508,
+            name: "重庆小面",
+            description: "麻辣鲜香，劲道爽滑",
+            price: 8,
+            sales: 345,
+            image: "https://luluwuwei.oss-cn-shenzhen.aliyuncs.com/images/056chongqingxiaomian.jpg",
+            quantity: 0
+          },
+          {
+            id: 509,
+            name: "炒粉",
+            description: "粉条爽滑，锅气十足",
+            price: 8,
+            sales: 289,
+            image: "https://luluwuwei.oss-cn-shenzhen.aliyuncs.com/images/057chaofen.jpg",
+            quantity: 0
+          },
+          {
+            id: 510,
+            name: "干炒牛河",
+            description: "牛肉嫩滑，河粉干香",
+            price: 8,
+            sales: 267,
+            image: "https://luluwuwei.oss-cn-shenzhen.aliyuncs.com/images/058ganchaoniuhe.jpg",
+            quantity: 0
+          },
+          {
+            id: 511,
+            name: "扬州炒饭",
+            description: "配料丰富，粒粒分明",
+            price: 8,
+            sales: 334,
+            image: "https://luluwuwei.oss-cn-shenzhen.aliyuncs.com/images/059yangzhouchaofan.jpg",
+            quantity: 0
+          },
+          {
+            id: 512,
+            name: "牛肉炒饭",
+            description: "牛肉粒香，米饭入味",
+            price: 8,
+            sales: 278,
+            image: "https://luluwuwei.oss-cn-shenzhen.aliyuncs.com/images/060niurouchaofan.jpg",
+            quantity: 0
+          },
+          {
+            id: 513,
+            name: "汤圆",
+            description: "软糯香甜，暖心暖胃",
+            price: 5,
+            sales: 289,
+            image: "https://luluwuwei.oss-cn-shenzhen.aliyuncs.com/images/061tangyuan.jpg",
+            quantity: 0
+          },
+          {
+            id: 514,
+            name: "饺子",
+            description: "皮薄馅大，蘸醋更香",
+            price: 8,
+            sales: 356,
+            image: "https://luluwuwei.oss-cn-shenzhen.aliyuncs.com/images/062jiaozi.jpg",
+            quantity: 0
+          },
+          {
+            id: 515,
+            name: "云吞",
+            description: "皮薄馅嫩，汤鲜味美",
+            price: 8,
+            sales: 312,
+            image: "https://luluwuwei.oss-cn-shenzhen.aliyuncs.com/images/063yuntun.jpg",
+            quantity: 0
+          },
+          {
+            id: 516,
+            name: "糯米鸡",
+            description: "荷叶清香，糯米软糯",
+            price: 3,
+            sales: 234,
+            image: "https://luluwuwei.oss-cn-shenzhen.aliyuncs.com/images/064nuomiji.jpg",
+            quantity: 0
+          },
+          {
+            id: 517,
+            name: "包子",
+            description: "皮软馅香，热气腾腾",
+            price: 1,
+            sales: 398,
+            image: "https://luluwuwei.oss-cn-shenzhen.aliyuncs.com/images/065baozi.jpg",
             quantity: 0
           }
         ]
