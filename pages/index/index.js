@@ -217,7 +217,7 @@ Page({
             description: "鸭血嫩滑，毛肚脆爽，麻辣过瘾",
             price: 48,
             sales: 245,
-            image: "/pages/images/002fish.jpeg",
+            image: "/pages/images/008maoxuewang.jpg",
             quantity: 0
           },
           {
@@ -226,7 +226,7 @@ Page({
             description: "酸辣开胃，鱼肉嫩滑",
             price: 56,
             sales: 203,
-            image: "/pages/images/002fish.jpeg",
+            image: "/pages/images/009suancaiyu.jpg",
             quantity: 0
           },
           {
@@ -255,7 +255,7 @@ Page({
             description: "肥而不腻，蒜苗浓香",
             price: 36,
             sales: 287,
-            image: "/pages/images/003gongbaojidin.jpeg",
+            image: "/pages/images/010huiguorou.jpeg",
             quantity: 0
           },
           {
@@ -264,7 +264,7 @@ Page({
             description: "咸甜酸辣，鱼香浓郁",
             price: 30,
             sales: 265,
-            image: "/pages/images/003gongbaojidin.jpeg",
+            image: "/pages/images/011yuxiangrousi.jpeg",
             quantity: 0
           },
           {
@@ -273,7 +273,7 @@ Page({
             description: "牛肉嫩滑，麻辣鲜香",
             price: 46,
             sales: 198,
-            image: "/pages/images/004mapodoufu.jpg",
+            image: "/pages/images/012shuizhuniurou.jpg",
             quantity: 0
           }
         ]
@@ -282,32 +282,14 @@ Page({
         id: 3,
         name: "湘菜系列",
         foods: [
-          {
-            id: 105,
-            name: "干锅牛蛙",
-            description: "牛蛙肥嫩，干锅香辣",
-            price: 52,
-            sales: 178,
-            image: "/pages/images/001.jpg",
-            quantity: 0
-          },
-          {
-            id: 301,
-            name: "剁椒鱼头",
-            description: "湘菜代表，酸辣开胃",
-            price: 68,
-            sales: 156,
-            image: "/pages/images/005duojiaoyutou.jpg",
-            recommend: true,
-            quantity: 0
-          },
+         
           {
             id: 302,
             name: "农家小炒肉",
             description: "螺丝椒配五花，香辣下饭",
             price: 34,
             sales: 312,
-            image: "/pages/images/005duojiaoyutou.jpg",
+            image: "/pages/images/013nongjiaxiaochaorou.jpg",
             quantity: 0
           },
           {
@@ -316,7 +298,7 @@ Page({
             description: "肥肠弹糯，香辣过瘾",
             price: 42,
             sales: 156,
-            image: "/pages/images/005duojiaoyutou.jpg",
+            image: "/pages/images/014ganguofeichang.jpg",
             quantity: 0
           },
           {
@@ -325,7 +307,7 @@ Page({
             description: "酸辣脆爽，拌饭一绝",
             price: 24,
             sales: 189,
-            image: "/pages/images/005duojiaoyutou.jpg",
+            image: "/pages/images/015xiangxiwaipocai.jpg",
             quantity: 0
           }
         ]
@@ -350,7 +332,7 @@ Page({
             description: "红油麻辣，鸡肉鲜嫩",
             price: 28,
             sales: 234,
-            image: "/pages/images/006paihuanggua.jpg",
+            image: "/pages/images/016koushuiji.jpg",
             recommend: true,
             quantity: 0
           },
@@ -360,7 +342,7 @@ Page({
             description: "麻辣鲜香，脆嫩爽口",
             price: 30,
             sales: 201,
-            image: "/pages/images/006paihuanggua.jpg",
+            image: "/pages/images/017fuqifeipian.jpg",
             quantity: 0
           },
           {
@@ -369,7 +351,205 @@ Page({
             description: "蒜香浓郁，肥瘦相间",
             price: 32,
             sales: 178,
-            image: "/pages/images/006paihuanggua.jpg",
+            image: "/pages/images/018suannibairou.jpg",
+            quantity: 0
+          }
+        ]
+      },
+      {
+        id: 6,
+        name: "家常热菜",
+        foods: [
+          {
+            id: 601,
+            name: "西红柿炒鸡蛋",
+            description: "酸甜可口，家的味道",
+            price: 16,
+            sales: 456,
+            image: "/pages/images/021xihongshichaojidan.jpeg",
+            recommend: true,
+            quantity: 0
+          },
+          {
+            id: 602,
+            name: "青椒肉丝",
+            description: "肉丝嫩滑，青椒脆爽",
+            price: 22,
+            sales: 398,
+            image: "/pages/images/022qingjiaorousi.jpeg",
+            recommend: true,
+            quantity: 0
+          },
+          {
+            id: 603,
+            name: "糖醋里脊",
+            description: "外酥里嫩，酸甜开胃",
+            price: 36,
+            sales: 289,
+            image: "/pages/images/023tangculiji.jpg",
+            quantity: 0
+          },
+          {
+            id: 604,
+            name: "红烧茄子",
+            description: "软糯入味，酱香浓郁",
+            price: 24,
+            sales: 312,
+            image: "/pages/images/024hongshaoqiezi.jpeg",
+            quantity: 0
+          },
+          {
+            id: 605,
+            name: "胡萝卜肉丝",
+            description: "胡萝卜爽脆，肉丝嫩滑，家常下饭",
+            price: 18,
+            sales: 286,
+            image: "/pages/images/025huluoborousi.jpg",
+            quantity: 0
+          },
+          {
+            id: 606,
+            name: "胡萝卜肉片",
+            description: "肉片嫩滑，胡萝卜清甜，营养丰富",
+            price: 20,
+            sales: 198,
+            image: "/pages/images/026huluobochaoroupian.jpg",
+            quantity: 0
+          },
+          {
+            id: 607,
+            name: "干煸花菜",
+            description: "五花肉干香微辣，越嚼越香",
+            price: 38,
+            sales: 234,
+            image: "/pages/images/027ganbianhuacai.jpg",
+            quantity: 0
+          }
+        ]
+      },
+      {
+        id: 7,
+        name: "家常素菜",
+        foods: [
+          {
+            id: 702,
+            name: "醋溜白菜",
+            description: "酸香脆嫩，开胃下饭",
+            price: 12,
+            sales: 345,
+            image: "/pages/images/028culiubaicai.jpeg",
+            quantity: 0
+          },
+          {
+            id: 703,
+            name: "干煸四季豆",
+            description: "干香麻辣，越嚼越香",
+            price: 20,
+            sales: 289,
+            image: "/pages/images/029ganbiansijidou.jpeg",
+            quantity: 0
+          },
+          {
+            id: 704,
+            name: "地三鲜",
+            description: "茄子土豆青椒，酱香浓郁",
+            price: 22,
+            sales: 321,
+            image: "/pages/images/030disanxian.jpg",
+            quantity: 0
+          },
+          {
+            id: 705,
+            name: "炒玉米",
+            description: "玉米清甜，青豆火腿点缀，清爽解腻",
+            price: 16,
+            sales: 312,
+            image: "/pages/images/031chaoyumi.jpg",
+            quantity: 0
+          }
+        ]
+      },
+      {
+        id: 9,
+        name: "家常炖菜",
+        foods: [
+          {
+            id: 901,
+            name: "红烧肉",
+            description: "肥而不腻，入口即化",
+            price: 38,
+            sales: 356,
+            image: "/pages/images/036hongshaorou.jpeg",
+            recommend: true,
+            quantity: 0
+          },
+          {
+            id: 902,
+            name: "土豆炖牛腩",
+            description: "牛腩软烂，土豆绵密",
+            price: 42,
+            sales: 289,
+            image: "/pages/images/037tudoudunniunan.jpeg",
+            quantity: 0
+          },
+          {
+            id: 903,
+            name: "萝卜炖排骨",
+            description: "汤鲜味浓，滋补暖胃",
+            price: 32,
+            sales: 201,
+            image: "/pages/images/038luobodunpaigu.jpg",
+            quantity: 0
+          },
+          {
+            id: 904,
+            name: "小鸡炖蘑菇",
+            description: "鸡肉鲜嫩，蘑菇浓香",
+            price: 36,
+            sales: 234,
+            image: "/pages/images/039xiaojidunmogu.jpg",
+            quantity: 0
+          }
+        ]
+      },
+      {
+        id: 8,
+        name: "家常汤羹",
+        foods: [
+          {
+            id: 801,
+            name: "西红柿蛋汤",
+            description: "酸甜清爽，解腻神器",
+            price: 10,
+            sales: 412,
+            image: "/pages/images/032xihongshijidantang.jpeg",
+            quantity: 0
+          },
+          {
+            id: 802,
+            name: "冬瓜排骨汤",
+            description: "清淡鲜美，滋补暖胃",
+            price: 28,
+            sales: 234,
+            image: "/pages/images/033dongguapaigutang.jpg",
+            quantity: 0
+          },
+          {
+            id: 803,
+            name: "紫菜蛋花汤",
+            description: "鲜香嫩滑，简单暖心",
+            price: 8,
+            sales: 389,
+            image: "/pages/images/034zicaidanhuatang.jpg",
+            quantity: 0
+          },
+          {
+            id: 804,
+            name: "酸辣汤",
+            description: "酸辣开胃，暖身过瘾",
+            price: 12,
+            sales: 278,
+            image: "/pages/images/035suanlatang.jpg",
             quantity: 0
           }
         ]
@@ -394,7 +574,7 @@ Page({
             description: "皮薄馅大，红油香辣",
             price: 16,
             sales: 289,
-            image: "/pages/images/007dandanmian.jpg",
+            image: "/pages/images/019hongyouchaoshou.jpg",
             quantity: 0
           },
           {
@@ -403,223 +583,7 @@ Page({
             description: "粒粒分明，香气十足",
             price: 15,
             sales: 345,
-            image: "/pages/images/007dandanmian.jpg",
-            quantity: 0
-          },
-          {
-            id: 504,
-            name: "川北凉粉",
-            description: "滑嫩爽口，酸辣开胃",
-            price: 12,
-            sales: 267,
-            image: "/pages/images/007dandanmian.jpg",
-            quantity: 0
-          }
-        ]
-      },
-      {
-        id: 6,
-        name: "家常热菜",
-        foods: [
-          {
-            id: 601,
-            name: "西红柿炒鸡蛋",
-            description: "酸甜可口，家的味道",
-            price: 16,
-            sales: 456,
-            image: "/pages/images/004mapodoufu.jpg",
-            recommend: true,
-            quantity: 0
-          },
-          {
-            id: 602,
-            name: "青椒肉丝",
-            description: "肉丝嫩滑，青椒脆爽",
-            price: 22,
-            sales: 398,
-            image: "/pages/images/003gongbaojidin.jpeg",
-            recommend: true,
-            quantity: 0
-          },
-          {
-            id: 603,
-            name: "糖醋里脊",
-            description: "外酥里嫩，酸甜开胃",
-            price: 36,
-            sales: 289,
-            image: "/pages/images/003gongbaojidin.jpeg",
-            quantity: 0
-          },
-          {
-            id: 604,
-            name: "红烧茄子",
-            description: "软糯入味，酱香浓郁",
-            price: 24,
-            sales: 312,
-            image: "/pages/images/004mapodoufu.jpg",
-            quantity: 0
-          },
-          {
-            id: 605,
-            name: "胡萝卜肉丝",
-            description: "胡萝卜爽脆，肉丝嫩滑，家常下饭",
-            price: 18,
-            sales: 286,
-            image: "/pages/images/003gongbaojidin.jpeg",
-            quantity: 0
-          },
-          {
-            id: 606,
-            name: "胡萝卜肉片",
-            description: "肉片嫩滑，胡萝卜清甜，营养丰富",
-            price: 20,
-            sales: 198,
-            image: "/pages/images/003gongbaojidin.jpeg",
-            quantity: 0
-          },
-          {
-            id: 607,
-            name: "干煸花菜",
-            description: "五花肉干香微辣，越嚼越香",
-            price: 38,
-            sales: 234,
-            image: "/pages/images/001.jpg",
-            quantity: 0
-          }
-        ]
-      },
-      {
-        id: 7,
-        name: "家常素菜",
-        foods: [
-          {
-            id: 701,
-            name: "蒜蓉西兰花",
-            description: "清脆爽口，蒜香四溢",
-            price: 18,
-            sales: 267,
-            image: "/pages/images/006paihuanggua.jpg",
-            quantity: 0
-          },
-          {
-            id: 702,
-            name: "醋溜白菜",
-            description: "酸香脆嫩，开胃下饭",
-            price: 12,
-            sales: 345,
-            image: "/pages/images/006paihuanggua.jpg",
-            quantity: 0
-          },
-          {
-            id: 703,
-            name: "干煸四季豆",
-            description: "干香麻辣，越嚼越香",
-            price: 20,
-            sales: 289,
-            image: "/pages/images/006paihuanggua.jpg",
-            quantity: 0
-          },
-          {
-            id: 704,
-            name: "地三鲜",
-            description: "茄子土豆青椒，酱香浓郁",
-            price: 22,
-            sales: 321,
-            image: "/pages/images/006paihuanggua.jpg",
-            quantity: 0
-          },
-          {
-            id: 705,
-            name: "炒玉米",
-            description: "玉米清甜，青豆火腿点缀，清爽解腻",
-            price: 16,
-            sales: 312,
-            image: "/pages/images/006paihuanggua.jpg",
-            quantity: 0
-          }
-        ]
-      },
-      {
-        id: 8,
-        name: "家常汤羹",
-        foods: [
-          {
-            id: 801,
-            name: "西红柿蛋汤",
-            description: "酸甜清爽，解腻神器",
-            price: 10,
-            sales: 412,
-            image: "/pages/images/002fish.jpeg",
-            quantity: 0
-          },
-          {
-            id: 802,
-            name: "冬瓜排骨汤",
-            description: "清淡鲜美，滋补暖胃",
-            price: 28,
-            sales: 234,
-            image: "/pages/images/002fish.jpeg",
-            quantity: 0
-          },
-          {
-            id: 803,
-            name: "紫菜蛋花汤",
-            description: "鲜香嫩滑，简单暖心",
-            price: 8,
-            sales: 389,
-            image: "/pages/images/002fish.jpeg",
-            quantity: 0
-          },
-          {
-            id: 804,
-            name: "酸辣汤",
-            description: "酸辣开胃，暖身过瘾",
-            price: 12,
-            sales: 278,
-            image: "/pages/images/002fish.jpeg",
-            quantity: 0
-          }
-        ]
-      },
-      {
-        id: 9,
-        name: "家常炖菜",
-        foods: [
-          {
-            id: 901,
-            name: "红烧肉",
-            description: "肥而不腻，入口即化",
-            price: 38,
-            sales: 356,
-            image: "/pages/images/001.jpg",
-            recommend: true,
-            quantity: 0
-          },
-          {
-            id: 902,
-            name: "土豆炖牛腩",
-            description: "牛腩软烂，土豆绵密",
-            price: 42,
-            sales: 289,
-            image: "/pages/images/001.jpg",
-            quantity: 0
-          },
-          {
-            id: 903,
-            name: "萝卜炖排骨",
-            description: "汤鲜味浓，滋补暖胃",
-            price: 32,
-            sales: 201,
-            image: "/pages/images/001.jpg",
-            quantity: 0
-          },
-          {
-            id: 904,
-            name: "小鸡炖蘑菇",
-            description: "鸡肉鲜嫩，蘑菇浓香",
-            price: 36,
-            sales: 234,
-            image: "/pages/images/001.jpg",
+            image: "/pages/images/020danchaofan.jpeg",
             quantity: 0
           }
         ]
