@@ -1,8 +1,7 @@
 {
   "pages": [
     "pages/index/index",
-    "pages/order/order",
-    "pages/spec/spec"
+    "pages/order/order"
   ],
   "window": {
     "backgroundTextStyle": "light",
@@ -21,7 +20,8 @@
         "text": "首页",
         "iconPath": "pages/images/2.png",
         "selectedIconPath": "pages/images/2.png"
-      },{
+      },
+      {
         "pagePath": "pages/order/order",
         "text": "订单",
         "iconPath": "pages/images/2.png",

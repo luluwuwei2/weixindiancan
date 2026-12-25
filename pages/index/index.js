@@ -1,4 +1,153 @@
 // pages/menu/menu.js
+
+// 辣度默认规格
+const SPICE_GROUP = {
+  title: '辣度',
+  type: 'single',
+  options: [
+    { name: '不辣', addPrice: 0 },
+    { name: '微辣', addPrice: 0 },
+    { name: '中辣', addPrice: 0 },
+    { name: '特辣', addPrice: 0 }
+  ]
+};
+
+// 各菜品的口味/规格配置（key 为菜品 id）
+const FOOD_SPECS = {
+  101: [SPICE_GROUP, { title: '加料', type: 'multiple', options: [
+    { name: '加牛肉', addPrice: 8 },
+    { name: '加午餐肉', addPrice: 5 },
+    { name: '加豆皮', addPrice: 3 }
+  ]}],
+  102: [SPICE_GROUP, { title: '鱼片份量', type: 'single', options: [
+    { name: '常规', addPrice: 0 },
+    { name: '大份', addPrice: 15 }
+  ]}],
+  103: [SPICE_GROUP, { title: '加料', type: 'multiple', options: [
+    { name: '加鸭血', addPrice: 5 },
+    { name: '加毛肚', addPrice: 8 }
+  ]}],
+  104: [SPICE_GROUP, { title: '酸度', type: 'single', options: [
+    { name: '微酸', addPrice: 0 },
+    { name: '正常', addPrice: 0 },
+    { name: '加酸', addPrice: 0 }
+  ]}],
+  202: [SPICE_GROUP, { title: '麻度', type: 'single', options: [
+    { name: '微麻', addPrice: 0 },
+    { name: '正常', addPrice: 0 },
+    { name: '重麻', addPrice: 0 }
+  ]}],
+  301: [SPICE_GROUP, { title: '鱼头份量', type: 'single', options: [
+    { name: '常规', addPrice: 0 },
+    { name: '大份', addPrice: 20 }
+  ]}],
+  401: [{ title: '蒜量', type: 'single', options: [
+    { name: '少蒜', addPrice: 0 },
+    { name: '正常', addPrice: 0 },
+    { name: '多蒜', addPrice: 0 }
+  ]}],
+  404: [{ title: '蒜量', type: 'single', options: [
+    { name: '少蒜', addPrice: 0 },
+    { name: '正常', addPrice: 0 },
+    { name: '多蒜', addPrice: 0 }
+  ]}],
+  501: [SPICE_GROUP, { title: '面量', type: 'single', options: [
+    { name: '正常', addPrice: 0 },
+    { name: '加面', addPrice: 3 }
+  ]}],
+  502: [SPICE_GROUP, { title: '份量', type: 'single', options: [
+    { name: '8个', addPrice: 0 },
+    { name: '12个', addPrice: 6 }
+  ]}],
+  503: [{ title: '加料', type: 'single', options: [
+    { name: '原味', addPrice: 0 },
+    { name: '加蛋', addPrice: 2 },
+    { name: '加火腿', addPrice: 3 },
+    { name: '加虾仁', addPrice: 5 }
+  ]}],
+  504: [SPICE_GROUP, { title: '口味', type: 'single', options: [
+    { name: '正常', addPrice: 0 },
+    { name: '加醋', addPrice: 0 },
+    { name: '少辣', addPrice: 0 }
+  ]}],
+  601: [{ title: '口味', type: 'single', options: [
+    { name: '偏甜', addPrice: 0 },
+    { name: '正常', addPrice: 0 },
+    { name: '偏咸', addPrice: 0 }
+  ]}],
+  603: [{ title: '口味', type: 'single', options: [
+    { name: '正常', addPrice: 0 },
+    { name: '偏甜', addPrice: 0 },
+    { name: '偏酸', addPrice: 0 }
+  ]}],
+  604: [{ title: '口味', type: 'single', options: [
+    { name: '正常', addPrice: 0 },
+    { name: '微辣', addPrice: 0 },
+    { name: '加辣', addPrice: 0 }
+  ]}],
+  605: [{ title: '口味', type: 'single', options: [
+    { name: '正常', addPrice: 0 },
+    { name: '微辣', addPrice: 0 }
+  ]}],
+  606: [{ title: '口味', type: 'single', options: [
+    { name: '正常', addPrice: 0 },
+    { name: '微辣', addPrice: 0 }
+  ]}],
+  607: [SPICE_GROUP],
+  701: [{ title: '蒜量', type: 'single', options: [
+    { name: '少蒜', addPrice: 0 },
+    { name: '正常', addPrice: 0 },
+    { name: '多蒜', addPrice: 0 }
+  ]}],
+  702: [{ title: '口味', type: 'single', options: [
+    { name: '正常', addPrice: 0 },
+    { name: '偏酸', addPrice: 0 },
+    { name: '微辣', addPrice: 0 }
+  ]}],
+  704: [{ title: '口味', type: 'single', options: [
+    { name: '正常', addPrice: 0 },
+    { name: '微辣', addPrice: 0 }
+  ]}],
+  705: [{ title: '口味', type: 'single', options: [
+    { name: '正常', addPrice: 0 },
+    { name: '清淡', addPrice: 0 }
+  ]}],
+  801: [{ title: '口味', type: 'single', options: [
+    { name: '清淡', addPrice: 0 },
+    { name: '正常', addPrice: 0 }
+  ]}],
+  802: [{ title: '口味', type: 'single', options: [
+    { name: '清淡', addPrice: 0 },
+    { name: '正常', addPrice: 0 }
+  ]}],
+  803: [{ title: '口味', type: 'single', options: [
+    { name: '清淡', addPrice: 0 },
+    { name: '正常', addPrice: 0 }
+  ]}],
+  804: [SPICE_GROUP, { title: '口味', type: 'single', options: [
+    { name: '正常', addPrice: 0 },
+    { name: '偏酸', addPrice: 0 },
+    { name: '偏辣', addPrice: 0 }
+  ]}],
+  901: [{ title: '口味', type: 'single', options: [
+    { name: '正常', addPrice: 0 },
+    { name: '偏甜', addPrice: 0 },
+    { name: '偏咸', addPrice: 0 }
+  ]}],
+  902: [{ title: '口味', type: 'single', options: [
+    { name: '正常', addPrice: 0 },
+    { name: '加辣', addPrice: 0 }
+  ]}],
+  903: [{ title: '口味', type: 'single', options: [
+    { name: '清淡', addPrice: 0 },
+    { name: '正常', addPrice: 0 }
+  ]}],
+  904: [{ title: '口味', type: 'single', options: [
+    { name: '正常', addPrice: 0 },
+    { name: '加辣', addPrice: 0 }
+  ]}]
+};
+
 Page({
   data: {
     // 商家信息
@@ -20,6 +169,14 @@ Page({
     totalPrice: 0,
     showCartPanel: false,
     
+    // 规格弹窗相关
+    showSpecPanel: false,
+    currentFood: null,
+    currentSpecs: [],
+    specSelectedSpecs: [],
+    specQuantity: 1,
+    specTotalPrice: 0,
+    
     // 原始数据（未搜索过滤）
     originalCategories: [],
     
@@ -28,6 +185,11 @@ Page({
       {
         id: 1,
         name: "推荐菜品",
+        foods: []
+      },
+      {
+        id: 2,
+        name: "川菜系列",
         foods: [
           {
             id: 101,
@@ -36,6 +198,7 @@ Page({
             price: 38.8,
             sales: 256,
             image: "/pages/images/001.jpg",
+            recommend: true,
             quantity: 0
           },
           {
@@ -45,14 +208,27 @@ Page({
             price: 58,
             sales: 189,
             image: "/pages/images/002fish.jpeg",
+            recommend: true,
             quantity: 0
-          }
-        ]
-      },
-      {
-        id: 2,
-        name: "川菜系列",
-        foods: [
+          },
+          {
+            id: 103,
+            name: "毛血旺",
+            description: "鸭血嫩滑，毛肚脆爽，麻辣过瘾",
+            price: 48,
+            sales: 245,
+            image: "/pages/images/002fish.jpeg",
+            quantity: 0
+          },
+          {
+            id: 104,
+            name: "酸菜鱼",
+            description: "酸辣开胃，鱼肉嫩滑",
+            price: 56,
+            sales: 203,
+            image: "/pages/images/002fish.jpeg",
+            quantity: 0
+          },
           {
             id: 201,
             name: "宫保鸡丁",
@@ -60,6 +236,7 @@ Page({
             price: 32,
             sales: 312,
             image: "/pages/images/003gongbaojidin.jpeg",
+            recommend: true,
             quantity: 0
           },
           {
@@ -68,6 +245,34 @@ Page({
             description: "豆腐嫩滑，麻辣过瘾",
             price: 26,
             sales: 428,
+            image: "/pages/images/004mapodoufu.jpg",
+            recommend: true,
+            quantity: 0
+          },
+          {
+            id: 203,
+            name: "回锅肉",
+            description: "肥而不腻，蒜苗浓香",
+            price: 36,
+            sales: 287,
+            image: "/pages/images/003gongbaojidin.jpeg",
+            quantity: 0
+          },
+          {
+            id: 204,
+            name: "鱼香肉丝",
+            description: "咸甜酸辣，鱼香浓郁",
+            price: 30,
+            sales: 265,
+            image: "/pages/images/003gongbaojidin.jpeg",
+            quantity: 0
+          },
+          {
+            id: 205,
+            name: "水煮牛肉",
+            description: "牛肉嫩滑，麻辣鲜香",
+            price: 46,
+            sales: 198,
             image: "/pages/images/004mapodoufu.jpg",
             quantity: 0
           }
@@ -78,11 +283,48 @@ Page({
         name: "湘菜系列",
         foods: [
           {
+            id: 105,
+            name: "干锅牛蛙",
+            description: "牛蛙肥嫩，干锅香辣",
+            price: 52,
+            sales: 178,
+            image: "/pages/images/001.jpg",
+            quantity: 0
+          },
+          {
             id: 301,
             name: "剁椒鱼头",
             description: "湘菜代表，酸辣开胃",
             price: 68,
             sales: 156,
+            image: "/pages/images/005duojiaoyutou.jpg",
+            recommend: true,
+            quantity: 0
+          },
+          {
+            id: 302,
+            name: "农家小炒肉",
+            description: "螺丝椒配五花，香辣下饭",
+            price: 34,
+            sales: 312,
+            image: "/pages/images/005duojiaoyutou.jpg",
+            quantity: 0
+          },
+          {
+            id: 303,
+            name: "干锅肥肠",
+            description: "肥肠弹糯，香辣过瘾",
+            price: 42,
+            sales: 156,
+            image: "/pages/images/005duojiaoyutou.jpg",
+            quantity: 0
+          },
+          {
+            id: 304,
+            name: "湘西外婆菜",
+            description: "酸辣脆爽，拌饭一绝",
+            price: 24,
+            sales: 189,
             image: "/pages/images/005duojiaoyutou.jpg",
             quantity: 0
           }
@@ -99,6 +341,35 @@ Page({
             price: 12,
             sales: 523,
             image: "/pages/images/006paihuanggua.jpg",
+            recommend: true,
+            quantity: 0
+          },
+          {
+            id: 402,
+            name: "口水鸡",
+            description: "红油麻辣，鸡肉鲜嫩",
+            price: 28,
+            sales: 234,
+            image: "/pages/images/006paihuanggua.jpg",
+            recommend: true,
+            quantity: 0
+          },
+          {
+            id: 403,
+            name: "夫妻肺片",
+            description: "麻辣鲜香，脆嫩爽口",
+            price: 30,
+            sales: 201,
+            image: "/pages/images/006paihuanggua.jpg",
+            quantity: 0
+          },
+          {
+            id: 404,
+            name: "蒜泥白肉",
+            description: "蒜香浓郁，肥瘦相间",
+            price: 32,
+            sales: 178,
+            image: "/pages/images/006paihuanggua.jpg",
             quantity: 0
           }
         ]
@@ -114,6 +385,241 @@ Page({
             price: 18,
             sales: 156,
             image: "/pages/images/007dandanmian.jpg",
+            recommend: true,
+            quantity: 0
+          },
+          {
+            id: 502,
+            name: "红油抄手",
+            description: "皮薄馅大，红油香辣",
+            price: 16,
+            sales: 289,
+            image: "/pages/images/007dandanmian.jpg",
+            quantity: 0
+          },
+          {
+            id: 503,
+            name: "蛋炒饭",
+            description: "粒粒分明，香气十足",
+            price: 15,
+            sales: 345,
+            image: "/pages/images/007dandanmian.jpg",
+            quantity: 0
+          },
+          {
+            id: 504,
+            name: "川北凉粉",
+            description: "滑嫩爽口，酸辣开胃",
+            price: 12,
+            sales: 267,
+            image: "/pages/images/007dandanmian.jpg",
+            quantity: 0
+          }
+        ]
+      },
+      {
+        id: 6,
+        name: "家常热菜",
+        foods: [
+          {
+            id: 601,
+            name: "西红柿炒鸡蛋",
+            description: "酸甜可口，家的味道",
+            price: 16,
+            sales: 456,
+            image: "/pages/images/004mapodoufu.jpg",
+            recommend: true,
+            quantity: 0
+          },
+          {
+            id: 602,
+            name: "青椒肉丝",
+            description: "肉丝嫩滑，青椒脆爽",
+            price: 22,
+            sales: 398,
+            image: "/pages/images/003gongbaojidin.jpeg",
+            recommend: true,
+            quantity: 0
+          },
+          {
+            id: 603,
+            name: "糖醋里脊",
+            description: "外酥里嫩，酸甜开胃",
+            price: 36,
+            sales: 289,
+            image: "/pages/images/003gongbaojidin.jpeg",
+            quantity: 0
+          },
+          {
+            id: 604,
+            name: "红烧茄子",
+            description: "软糯入味，酱香浓郁",
+            price: 24,
+            sales: 312,
+            image: "/pages/images/004mapodoufu.jpg",
+            quantity: 0
+          },
+          {
+            id: 605,
+            name: "胡萝卜肉丝",
+            description: "胡萝卜爽脆，肉丝嫩滑，家常下饭",
+            price: 18,
+            sales: 286,
+            image: "/pages/images/003gongbaojidin.jpeg",
+            quantity: 0
+          },
+          {
+            id: 606,
+            name: "胡萝卜肉片",
+            description: "肉片嫩滑，胡萝卜清甜，营养丰富",
+            price: 20,
+            sales: 198,
+            image: "/pages/images/003gongbaojidin.jpeg",
+            quantity: 0
+          },
+          {
+            id: 607,
+            name: "干煸花菜",
+            description: "五花肉干香微辣，越嚼越香",
+            price: 38,
+            sales: 234,
+            image: "/pages/images/001.jpg",
+            quantity: 0
+          }
+        ]
+      },
+      {
+        id: 7,
+        name: "家常素菜",
+        foods: [
+          {
+            id: 701,
+            name: "蒜蓉西兰花",
+            description: "清脆爽口，蒜香四溢",
+            price: 18,
+            sales: 267,
+            image: "/pages/images/006paihuanggua.jpg",
+            quantity: 0
+          },
+          {
+            id: 702,
+            name: "醋溜白菜",
+            description: "酸香脆嫩，开胃下饭",
+            price: 12,
+            sales: 345,
+            image: "/pages/images/006paihuanggua.jpg",
+            quantity: 0
+          },
+          {
+            id: 703,
+            name: "干煸四季豆",
+            description: "干香麻辣，越嚼越香",
+            price: 20,
+            sales: 289,
+            image: "/pages/images/006paihuanggua.jpg",
+            quantity: 0
+          },
+          {
+            id: 704,
+            name: "地三鲜",
+            description: "茄子土豆青椒，酱香浓郁",
+            price: 22,
+            sales: 321,
+            image: "/pages/images/006paihuanggua.jpg",
+            quantity: 0
+          },
+          {
+            id: 705,
+            name: "炒玉米",
+            description: "玉米清甜，青豆火腿点缀，清爽解腻",
+            price: 16,
+            sales: 312,
+            image: "/pages/images/006paihuanggua.jpg",
+            quantity: 0
+          }
+        ]
+      },
+      {
+        id: 8,
+        name: "家常汤羹",
+        foods: [
+          {
+            id: 801,
+            name: "西红柿蛋汤",
+            description: "酸甜清爽，解腻神器",
+            price: 10,
+            sales: 412,
+            image: "/pages/images/002fish.jpeg",
+            quantity: 0
+          },
+          {
+            id: 802,
+            name: "冬瓜排骨汤",
+            description: "清淡鲜美，滋补暖胃",
+            price: 28,
+            sales: 234,
+            image: "/pages/images/002fish.jpeg",
+            quantity: 0
+          },
+          {
+            id: 803,
+            name: "紫菜蛋花汤",
+            description: "鲜香嫩滑，简单暖心",
+            price: 8,
+            sales: 389,
+            image: "/pages/images/002fish.jpeg",
+            quantity: 0
+          },
+          {
+            id: 804,
+            name: "酸辣汤",
+            description: "酸辣开胃，暖身过瘾",
+            price: 12,
+            sales: 278,
+            image: "/pages/images/002fish.jpeg",
+            quantity: 0
+          }
+        ]
+      },
+      {
+        id: 9,
+        name: "家常炖菜",
+        foods: [
+          {
+            id: 901,
+            name: "红烧肉",
+            description: "肥而不腻，入口即化",
+            price: 38,
+            sales: 356,
+            image: "/pages/images/001.jpg",
+            recommend: true,
+            quantity: 0
+          },
+          {
+            id: 902,
+            name: "土豆炖牛腩",
+            description: "牛腩软烂，土豆绵密",
+            price: 42,
+            sales: 289,
+            image: "/pages/images/001.jpg",
+            quantity: 0
+          },
+          {
+            id: 903,
+            name: "萝卜炖排骨",
+            description: "汤鲜味浓，滋补暖胃",
+            price: 32,
+            sales: 201,
+            image: "/pages/images/001.jpg",
+            quantity: 0
+          },
+          {
+            id: 904,
+            name: "小鸡炖蘑菇",
+            description: "鸡肉鲜嫩，蘑菇浓香",
+            price: 36,
+            sales: 234,
+            image: "/pages/images/001.jpg",
             quantity: 0
           }
         ]
@@ -122,47 +628,57 @@ Page({
   },
 
   onLoad: function(options) {
-    // 保存本地数据作为兜底，用于搜索后重置
+    // 从各菜系中收集推荐菜品，动态生成“推荐菜品”分类
+    this.buildRecommendCategory();
+    
+    // 保存原始数据，用于搜索后重置
     this.setData({
       originalCategories: JSON.parse(JSON.stringify(this.data.categories))
     });
     
     // 计算初始购物车数据
     this.calculateCartTotal();
-    
-    // 从云数据库加载菜单（成功则覆盖本地数据）
-    this.loadCategoriesFromCloud();
   },
 
-  // 从云数据库加载菜单（失败时保留本地兜底数据）
-  loadCategoriesFromCloud: function() {
-    if (!wx.cloud) return;
-    try {
-      const db = wx.cloud.database();
-      db.collection('categories').get({
-        success: (res) => {
-          const categories = (res.data || []).slice().sort((a, b) => (a.id || 0) - (b.id || 0));
-          if (categories.length > 0) {
-            // 归一化：确保每个菜品有 quantity 字段
-            categories.forEach(cat => {
-              cat.foods = cat.foods || [];
-              cat.foods.forEach(food => {
-                food.quantity = food.quantity || 0;
-              });
-            });
-            this.setData({
-              categories: JSON.parse(JSON.stringify(categories)),
-              originalCategories: JSON.parse(JSON.stringify(categories))
-            });
-          }
-        },
-        fail: (err) => {
-          console.log('云数据库加载菜单失败，使用本地菜单数据', err);
+  // 根据各菜系中 recommend: true 的菜品，动态生成“推荐菜品”分类
+  buildRecommendCategory: function() {
+    const categories = JSON.parse(JSON.stringify(this.data.categories));
+    const recommendFoods = [];
+    categories.forEach(category => {
+      if (category.id === 1) return; // 跳过“推荐菜品”自身
+      (category.foods || []).forEach(food => {
+        if (food.recommend) {
+          // 深拷贝，避免与所属菜系共用同一对象导致数量重复累加
+          recommendFoods.push(JSON.parse(JSON.stringify(food)));
         }
       });
-    } catch (e) {
-      console.log('云开发未初始化，使用本地菜单数据', e);
+    });
+    const recommendCategory = categories.find(c => c.id === 1);
+    if (recommendCategory) {
+      recommendCategory.foods = recommendFoods;
     }
+    this.setData({ categories });
+  },
+
+  onReady: function() {
+    // 初次渲染完成后，测量每个分类区块在滚动容器内的位置，用于滚动联动
+    this.measureSections();
+  },
+
+  // 测量右侧每个分类区块在滚动容器内的偏移位置
+  measureSections: function() {
+    const query = this.createSelectorQuery();
+    query.selectAll('.category-section').boundingClientRect();
+    query.select('.food-scroll').boundingClientRect();
+    query.select('.food-scroll').scrollOffset();
+    query.exec((res) => {
+      const sections = res && res[0];
+      const scrollView = res && res[1];
+      const scroll = res && res[2];
+      if (!sections || !sections.length || !scrollView || !scroll) return;
+      // 内容偏移 = 视口内 top - 滚动容器 top + 当前 scrollTop
+      this.sectionTops = sections.map(rect => rect.top - scrollView.top + scroll.scrollTop);
+    });
   },
 
   // 搜索输入处理
@@ -178,6 +694,7 @@ Page({
       }, () => {
         // 重置后同步菜品数量
         this.syncFoodQuantities();
+        this.measureSections();
       });
       return;
     }
@@ -187,20 +704,24 @@ Page({
     // 深拷贝原始数据
     const filteredCategories = JSON.parse(JSON.stringify(this.data.originalCategories));
     
-    // 过滤菜品
-    const resultCategories = filteredCategories.map(category => {
-      const filteredFoods = category.foods.filter(food => 
-        food.name.includes(searchText) || 
-        food.description.includes(searchText)
-      );
-      
-      return {
-        ...category,
-        foods: filteredFoods
-      };
-    }).filter(category => category.foods.length > 0); // 只保留有菜品的分类
+    // 过滤菜品（排除“推荐菜品”，避免搜索结果与所属菜系重复）
+    const resultCategories = filteredCategories
+      .filter(category => category.id !== 1)
+      .map(category => {
+        const filteredFoods = category.foods.filter(food => 
+          food.name.includes(searchText) || 
+          food.description.includes(searchText)
+        );
+        
+        return {
+          ...category,
+          foods: filteredFoods
+        };
+      }).filter(category => category.foods.length > 0); // 只保留有菜品的分类
     
-    this.setData({ categories: resultCategories });
+    this.setData({ categories: resultCategories }, () => {
+      this.measureSections();
+    });
     
     // 如果有搜索结果，跳转到第一个分类
     if (resultCategories.length > 0) {
@@ -213,35 +734,166 @@ Page({
 
   // 分类切换
   onCategoryChange: function(e) {
-    const index = e.currentTarget.dataset.index;
+    const index = Number(e.currentTarget.dataset.index);
+    // 标记为点击触发滚动，避免滚动动画过程中高亮被中间分类覆盖
+    this.isClickScroll = true;
     this.setData({
       currentCategory: index,
       toView: `category-${index}`
     });
+    setTimeout(() => {
+      this.isClickScroll = false;
+    }, 500);
   },
 
-  // 打开规格选择页
+  // 右侧菜品列表滚动时，同步左侧导航高亮
+  onFoodScroll: function(e) {
+    // 点击导航触发的滚动动画期间不处理，避免高亮跳变
+    if (this.isClickScroll) return;
+    const scrollTop = e.detail.scrollTop;
+    const tops = this.sectionTops || [];
+    let current = 0;
+    for (let i = 0; i < tops.length; i++) {
+      if (scrollTop >= tops[i]) {
+        current = i;
+      }
+    }
+    if (current !== this.data.currentCategory) {
+      this.setData({ currentCategory: current });
+    }
+  },
+
+  // 打开规格选择弹窗
   onShowSpecs: function(e) {
     const food = e.currentTarget.dataset.food;
-    // 保存当前菜品，供规格页读取
-    wx.setStorageSync('currentFood', food);
-    wx.navigateTo({
-      url: '/pages/spec/spec'
+    this.setData({
+      showSpecPanel: true,
+      currentFood: food,
+      currentSpecs: this.generateSpecs(food),
+      specSelectedSpecs: [],
+      specQuantity: 1
+    }, () => {
+      this.updateSpecTotalPrice();
     });
   },
+
+  // 生成菜品的口味/规格（带初始选中状态）
+  generateSpecs: function(food) {
+    const config = FOOD_SPECS[food.id] || [SPICE_GROUP];
+    return config.map(group => ({
+      title: group.title,
+      type: group.type,
+      options: group.options.map((opt, idx) => ({
+        name: opt.name,
+        addPrice: opt.addPrice,
+        selected: group.type === 'single' ? idx === 0 : false
+      }))
+    }));
+  },
+
+  // 选择规格选项
+  onSelectSpec: function(e) {
+    const groupIndex = e.currentTarget.dataset.group;
+    const optionIndex = e.currentTarget.dataset.option;
+    const currentSpecs = this.data.currentSpecs.map(group => ({
+      title: group.title,
+      type: group.type,
+      options: group.options.map(opt => ({ ...opt }))
+    }));
+    const group = currentSpecs[groupIndex];
+    if (group.type === 'single') {
+      group.options.forEach(opt => { opt.selected = false; });
+    }
+    group.options[optionIndex].selected = !group.options[optionIndex].selected;
+    this.setData({ currentSpecs }, () => {
+      this.updateSpecTotalPrice();
+    });
+  },
+
+  // 规格弹窗：减少数量
+  onSpecDecrease: function() {
+    if (this.data.specQuantity > 1) {
+      this.setData({ specQuantity: this.data.specQuantity - 1 }, () => {
+        this.updateSpecTotalPrice();
+      });
+    }
+  },
+
+  // 规格弹窗：增加数量
+  onSpecIncrease: function() {
+    this.setData({ specQuantity: this.data.specQuantity + 1 }, () => {
+      this.updateSpecTotalPrice();
+    });
+  },
+
+  // 根据当前选中规格与数量，计算总价
+  updateSpecTotalPrice: function() {
+    const { currentFood, currentSpecs, specQuantity } = this.data;
+    if (!currentFood) return;
+    let addPrice = 0;
+    const selectedSpecs = [];
+    currentSpecs.forEach(group => {
+      group.options.forEach(opt => {
+        if (opt.selected) {
+          addPrice += opt.addPrice || 0;
+          selectedSpecs.push({ group: group.title, name: opt.name, addPrice: opt.addPrice || 0 });
+        }
+      });
+    });
+    const totalPrice = Math.round((currentFood.price + addPrice) * specQuantity * 100) / 100;
+    this.setData({ specSelectedSpecs: selectedSpecs, specTotalPrice: totalPrice });
+  },
+
+  // 规格弹窗：加入购物车
+  onSpecConfirm: function() {
+    const { currentFood, specSelectedSpecs, specQuantity, specTotalPrice } = this.data;
+    if (!currentFood) return;
+    const cartItem = {
+      ...currentFood,
+      cartId: `${currentFood.id}-${Date.now()}`,
+      quantity: specQuantity,
+      selectedSpecs: specSelectedSpecs,
+      unitPrice: currentFood.price,
+      totalPrice: specTotalPrice
+    };
+    const cartItems = [...this.data.cartItems];
+    cartItems.push(cartItem);
+    this.setData({ cartItems, showSpecPanel: false }, () => {
+      this.syncFoodQuantities();
+      this.calculateCartTotal();
+      try {
+        wx.setStorageSync('cartItems', cartItems);
+      } catch (err) {
+        console.error('保存购物车失败:', err);
+      }
+    });
+    wx.showToast({ title: '添加成功', icon: 'success', duration: 1000 });
+  },
+
+  // 关闭规格弹窗
+  onCloseSpec: function() {
+    this.setData({ showSpecPanel: false });
+  },
+
+  // 阻止弹窗内容点击冒泡到遮罩
+  onNoop: function() {},
 
   // 直接减少菜品数量
   onDecrease: function(e) {
     const food = e.currentTarget.dataset.food;
     const categories = [...this.data.categories];
+    let cartRemoved = false;
     
     categories.forEach(category => {
       category.foods.forEach(item => {
         if (item.id === food.id && item.quantity > 0) {
           item.quantity -= 1;
           
-          // 从购物车中移除对应数量的商品
-          this.removeFromCart(food.id, 1);
+          // 同一菜品可能在“推荐菜品”和所属菜系中各出现一次，购物车只需移除一次
+          if (!cartRemoved) {
+            this.removeFromCart(food.id, 1);
+            cartRemoved = true;
+          }
         }
       });
     });
@@ -255,14 +907,18 @@ Page({
   onIncrease: function(e) {
     const food = e.currentTarget.dataset.food;
     const categories = [...this.data.categories];
+    let cartAdded = false;
     
     categories.forEach(category => {
       category.foods.forEach(item => {
         if (item.id === food.id) {
           item.quantity = (item.quantity || 0) + 1;
           
-          // 添加到购物车（使用默认规格）
-          this.addToCart(item, 1);
+          // 同一菜品可能在“推荐菜品”和所属菜系中各出现一次，购物车只需添加一次
+          if (!cartAdded) {
+            this.addToCart(item, 1);
+            cartAdded = true;
+          }
         }
       });
     });

@@ -110,33 +110,7 @@ Page({
       return;
     }
 
-    // 组装订单数据
-    const order = {
-      items: this.data.orderItems,
-      address: this.data.address,
-      remark: this.data.remark,
-      goodsAmount: this.data.goodsAmount,
-      totalPrice: this.data.totalPrice,
-      createTime: Date.now()
-    };
-
-    // 写入云数据库 orders 集合（云开发未配置时静默跳过）
-    if (wx.cloud) {
-      try {
-        wx.cloud.database().collection('orders').add({
-          data: order,
-          success: () => {
-            console.log('订单已写入云数据库');
-          },
-          fail: (err) => {
-            console.error('订单写入云数据库失败', err);
-          }
-        });
-      } catch (e) {
-        console.error('云开发未初始化，订单未写入', e);
-      }
-    }
-
+    // 模拟下单成功（实际应调用后端接口 + wx.requestPayment）
     wx.showToast({ title: '下单成功', icon: 'success' });
 
     // 清空购物车

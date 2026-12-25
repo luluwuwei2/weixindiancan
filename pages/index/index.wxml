@@ -29,7 +29,7 @@
   
   <!-- 商家描述 -->
   <view class="store-desc">
-    专注川湘菜20年，坚持使用新鲜食材，为您带来最地道的麻辣鲜香体验。
+    选吧，反正都不会做。嘿嘿😜😜😜
   </view>
 </view>
   
@@ -62,7 +62,7 @@
     </scroll-view>
     
     <!-- 右侧菜品列表 -->
-    <scroll-view class="food-scroll" scroll-y scroll-into-view="{{toView}}">
+    <scroll-view class="food-scroll" scroll-y scroll-with-animation scroll-into-view="{{toView}}" bindscroll="onFoodScroll">
       <!-- 每个分类区域 -->
       <view 
         class="category-section" 
@@ -127,7 +127,10 @@
   <view class="cart-footer" wx:if="{{totalQuantity > 0}}">
     <view class="cart-info">
       <view class="cart-icon" bindtap="onToggleCart">
-        <image src="/images/cart.png"></image>
+        <view class="cart-handle"></view>
+        <view class="cart-basket"></view>
+        <view class="cart-wheel cart-wheel-left"></view>
+        <view class="cart-wheel cart-wheel-right"></view>
         <view class="cart-badge" wx:if="{{totalQuantity > 0}}">{{totalQuantity}}</view>
       </view>
       <view class="cart-price">
@@ -180,6 +183,57 @@
         </view>
       </view>
     </scroll-view>
+  </view>
+
+  <!-- 规格选择弹窗 -->
+  <view class="spec-modal" wx:if="{{showSpecPanel}}" bindtap="onCloseSpec">
+    <view class="spec-content" catchtap="onNoop">
+      <!-- 头部菜品信息 -->
+      <view class="spec-header">
+        <image class="spec-image" src="{{currentFood.image}}" mode="aspectFill"></image>
+        <view class="spec-info">
+          <view class="spec-name">{{currentFood.name}}</view>
+          <view class="spec-price">¥{{currentFood.price}}</view>
+          <view class="spec-desc">{{currentFood.description}}</view>
+        </view>
+        <view class="close-btn" bindtap="onCloseSpec">×</view>
+      </view>
+
+      <!-- 规格选项 -->
+      <scroll-view class="spec-body" scroll-y>
+        <view class="spec-group" wx:for="{{currentSpecs}}" wx:for-item="group" wx:for-index="groupIndex" wx:key="title">
+          <view class="spec-group-title">{{group.title}}</view>
+          <view class="spec-items">
+            <view
+              class="spec-item {{opt.selected ? 'selected' : ''}}"
+              wx:for="{{group.options}}"
+              wx:for-item="opt"
+              wx:for-index="optionIndex"
+              wx:key="name"
+              data-group="{{groupIndex}}"
+              data-option="{{optionIndex}}"
+              bindtap="onSelectSpec"
+            >
+              <text class="spec-item-name">{{opt.name}}</text>
+              <text class="spec-item-price" wx:if="{{opt.addPrice > 0}}">+¥{{opt.addPrice}}</text>
+            </view>
+          </view>
+        </view>
+      </scroll-view>
+
+      <!-- 底部：数量与加入购物车 -->
+      <view class="spec-footer">
+        <view class="spec-quantity">
+          <text class="spec-quantity-label">数量</text>
+          <view class="spec-quantity-control">
+            <view class="spec-qty-btn {{specQuantity <= 1 ? 'disabled' : ''}}" bindtap="onSpecDecrease">-</view>
+            <text class="spec-qty-num">{{specQuantity}}</text>
+            <view class="spec-qty-btn" bindtap="onSpecIncrease">+</view>
+          </view>
+        </view>
+        <view class="spec-confirm" bindtap="onSpecConfirm">加入购物车 ¥{{specTotalPrice}}</view>
+      </view>
+    </view>
   </view>
 </view>
 
